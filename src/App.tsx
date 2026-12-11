@@ -12,12 +12,10 @@ export const App: React.FC = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 relative font-sans selection:bg-emerald-500/20 selection:text-white">
-      {/* Sticky Top Navigation */}
+    <div className="min-h-screen bg-white text-ink font-sans selection:bg-plum/15 selection:text-plum">
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
+      <main>
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <NiyoSenseShowcase />
         <Projects />
@@ -25,10 +23,8 @@ export const App: React.FC = () => {
         <EducationExperience />
       </main>
 
-      {/* Contact & Footer */}
       <ContactFooter />
 
-      {/* ATS Resume Modal */}
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}

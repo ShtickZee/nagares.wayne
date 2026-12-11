@@ -3,35 +3,67 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --brand-plum: #3B185F;
 }
 
-/* Modern Card Panel (Replacing heavy glass/cyber styling) */
-.glass-panel {
-  background: #121215;
-  border: 1px solid #27272a;
+/* Native range sliders accented with deep plum */
+input[type="range"] {
+  accent-color: var(--brand-plum);
 }
 
-.glass-panel-hover {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+@supports not (accent-color: #3B185F) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: #E6E2EE;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #3B185F;
+    margin-top: -5px;
+    cursor: pointer;
+  }
 }
 
-.glass-panel-hover:hover {
-  background: #16161a;
-  border-color: #3f3f46;
+/* Prevent scroll chaining beneath open modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
-/* Clean Zinc Scrollbar */
+dialog::backdrop {
+  background: rgba(22, 18, 31, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Clean light scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #F8F7FA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #D6CFE3;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #B9AECB;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
 }
