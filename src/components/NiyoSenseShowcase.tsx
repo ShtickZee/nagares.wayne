@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, Suspense, lazy } from 'react'
 import {
   ExternalLink,
   Download,
@@ -12,7 +12,11 @@ import {
 } from 'lucide-react'
 import { GithubIcon } from './GithubIcon'
 import { NIYOSENSE_DETAILS } from '../data/portfolioData'
-import { LateFusionSimulator } from './LateFusionSimulator'
+import { SimulatorSkeleton } from './Skeletons'
+
+const LateFusionSimulator = lazy(() =>
+  import('./LateFusionSimulator').then((m) => ({ default: m.LateFusionSimulator }))
+)
 
 type TabId = 'overview' | 'simulator' | 'architecture'
 
@@ -332,7 +336,11 @@ export const NiyoSenseShowcase: React.FC = () => {
           aria-labelledby="niyosense-tab-simulator"
           hidden={activeTab !== 'simulator'}
         >
-          {activeTab === 'simulator' && <LateFusionSimulator />}
+          {activeTab === 'simulator' && (
+            <Suspense fallback={<SimulatorSkeleton />}>
+              <LateFusionSimulator />
+            </Suspense>
+          )}
         </div>
 
         {/* Tab 3: Architecture & Sync */}
