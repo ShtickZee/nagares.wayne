@@ -2,8 +2,13 @@ import React, { useEffect, useState, useCallback } from 'react'
 
 type IntroStage = 'loading' | 'greeting' | 'fading' | 'done'
 
-const WELCOME_CHARS = 'Welcome'.split('')
-const NAME_CHARS = 'Wayne'.split('')
+const GREETING_WORDS = ['Welcome', 'to', 'my', 'profile']
+
+const WORD_OFFSETS = GREETING_WORDS.reduce<number[]>((acc, word, index) => {
+  const prevOffset = index === 0 ? 0 : acc[index - 1] + GREETING_WORDS[index - 1].length
+  acc.push(prevOffset)
+  return acc
+}, [])
 
 const SMOKE_PUFFS = [
   { size: 'w-2.5 h-2.5', delay: '0s', dy: '-4px' },
@@ -74,13 +79,13 @@ export const IntroLoader: React.FC = () => {
     }
   }, [stage])
 
-  // Stage 2: Spring-up "Welcome" + bold "Wayne" (~1.75s), then Stage 3 fade
+  // Stage 2: Spring-up "Welcome to my profile" (~1.95s), then Stage 3 fade
   useEffect(() => {
     if (stage !== 'greeting') return
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const timer = window.setTimeout(() => {
       setStage('fading')
-    }, prefersReducedMotion ? 700 : 1750)
+    }, prefersReducedMotion ? 700 : 1950)
 
     return () => window.clearTimeout(timer)
   }, [stage])
@@ -187,42 +192,33 @@ export const IntroLoader: React.FC = () => {
         </div>
       )}
 
-      {/* Stage 2 & 3: Staggered Spring "Welcome" -> Bold "Wayne" */}
+      {/* Stage 2 & 3: Staggered Spring "Welcome to my profile" */}
       {(stage === 'greeting' || stage === 'fading') && (
         <div className="text-center select-none">
           <h1
-            aria-label="Welcome, Wayne"
-            className="flex flex-col items-center justify-center gap-1.5"
+            aria-label="Welcome to my profile"
+            className="flex flex-wrap items-center justify-center gap-x-[0.32em] gap-y-1 font-heading text-3xl sm:text-5xl font-bold text-plum tracking-tight"
           >
-            <span
-              aria-hidden="true"
-              className="font-heading text-2xl sm:text-3xl font-medium text-ink-muted tracking-wide overflow-hidden py-1"
-            >
-              {WELCOME_CHARS.map((char, idx) => (
-                <span
-                  key={`welcome-${idx}`}
-                  style={{ animationDelay: `${idx * 55}ms` }}
-                  className="intro-letter"
-                >
-                  {char}
-                </span>
-              ))}
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="font-heading text-5xl sm:text-6xl font-bold text-plum tracking-tight overflow-hidden py-1"
-            >
-              {NAME_CHARS.map((char, idx) => (
-                <span
-                  key={`wayne-${idx}`}
-                  style={{ animationDelay: `${420 + idx * 75}ms` }}
-                  className="intro-letter"
-                >
-                  {char}
-                </span>
-              ))}
-            </span>
+            {GREETING_WORDS.map((word, wordIdx) => (
+              <span
+                key={word}
+                aria-hidden="true"
+                className="inline-flex overflow-hidden py-1.5"
+              >
+                {word.split('').map((char, charIdx) => {
+                  const globalIdx = WORD_OFFSETS[wordIdx] + charIdx
+                  return (
+                    <span
+                      key={`${word}-${charIdx}`}
+                      style={{ animationDelay: `${globalIdx * 45}ms` }}
+                      className="intro-letter"
+                    >
+                      {char}
+                    </span>
+                  )
+                })}
+              </span>
+            ))}
           </h1>
         </div>
       )}
